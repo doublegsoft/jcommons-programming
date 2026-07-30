@@ -65,11 +65,13 @@ public class SwiftConventions {
   public String license(String license) {
     StringHolder retVal = new StringHolder();
     String[] lines = license.split("\\r\\n|\\n|\\r");
-    retVal.append("/*").linefeed();
+    retVal.append("//===----------------------------------------------------------------------===//").linefeed();
+    retVal.append("// ").linefeed();
     for (String line : lines) {
-      retVal.append(" * ").append(line).linefeed();
+      retVal.append("// ").append(line).linefeed();
     }
-    retVal.append(" */");
+    retVal.append("// ").linefeed();
+    retVal.append("//===----------------------------------------------------------------------===//");
     return retVal.toString();
   }
 }
