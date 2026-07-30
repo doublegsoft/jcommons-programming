@@ -46,7 +46,7 @@ public class SwiftNamingConvention implements NamingConvention {
    */
   @Override
   public String nameNamespace(String any) {
-    return nameType(any).toLowerCase();
+    return nameType(any);
   }
 
   /**
