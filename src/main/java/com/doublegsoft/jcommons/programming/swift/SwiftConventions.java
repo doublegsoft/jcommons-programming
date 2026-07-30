@@ -24,6 +24,7 @@
  */
 package com.doublegsoft.jcommons.programming.swift;
 
+import com.doublegsoft.jcommons.lang.StringHolder;
 import com.doublegsoft.jcommons.programming.java.*;
 
 /**
@@ -61,4 +62,14 @@ public class SwiftConventions {
     return NAMING.nameFile(any);
   }
 
+  public String license(String license) {
+    StringHolder retVal = new StringHolder();
+    String[] lines = license.split("\\r\\n|\\n|\\r");
+    retVal.append("/*").linefeed();
+    for (String line : lines) {
+      retVal.append(" * ").append(line).linefeed();
+    }
+    retVal.append(" */");
+    return retVal.toString();
+  }
 }
