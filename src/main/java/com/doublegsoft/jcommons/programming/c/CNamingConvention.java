@@ -151,6 +151,14 @@ public class CNamingConvention implements NamingConvention {
    */
   @Override
   public String nameFile(String any) {
-    return any.toLowerCase();
+    StringBuilder retVal = new StringBuilder();
+    String[] ss = NamingConventions.split(any);
+    for (String str : ss) {
+      if (retVal.length() > 0) {
+        retVal.append("-");
+      }
+      retVal.append(str.toLowerCase());
+    }
+    return retVal.toString();
   }
 }
