@@ -150,6 +150,6 @@ public class DartNamingConvention implements NamingConvention {
    */
   @Override
   public String nameFile(String any) {
-    return any.toLowerCase();
+    return any.toLowerCase().replace('-', '_');
   }
 }
